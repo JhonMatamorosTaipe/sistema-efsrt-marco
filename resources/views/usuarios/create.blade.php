@@ -1,0 +1,49 @@
+@extends('layouts.app')
+
+@section('title', 'Nuevo Usuario')
+
+@section('content')
+<div class="max-w-2xl mx-auto">
+    <div class="card p-8">
+        <h1 class="text-2xl font-bold mb-6">Crear Nuevo Usuario</h1>
+
+        <form method="POST" action="{{ route('usuarios.store') }}">
+            @csrf
+
+            <div class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium mb-2">Nombre Completo</label>
+                    <input type="text" name="name" class="w-full border border-gray-300 rounded-xl px-4 py-3" required>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-2">Correo Electrónico</label>
+                    <input type="email" name="email" class="w-full border border-gray-300 rounded-xl px-4 py-3" required>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-2">Contraseña</label>
+                    <input type="password" name="password" class="w-full border border-gray-300 rounded-xl px-4 py-3" required minlength="8">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-2">Roles</label>
+                    <div class="grid grid-cols-2 gap-4">
+                        @foreach($roles as $role)
+                        <label class="flex items-center gap-2">
+                            <input type="checkbox" name="roles[]" value="{{ $role->name }}" class="w-4 h-4">
+                            <span>{{ $role->name }}</span>
+                        </label>
+                        @endforeach
+                    </div>
+                </div>
+
+                <div class="flex gap-4">
+                    <button type="submit" class="btn-primary px-8 py-3">Crear Usuario</button>
+                    <a href="{{ route('usuarios.index') }}" class="px-8 py-3 border border-gray-300 rounded-xl hover:bg-gray-50">Cancelar</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+@endsection
